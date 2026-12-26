@@ -1,0 +1,147 @@
+:root {
+  color-scheme: light;
+  --base: var(--orca-background, #fff);
+  --ink: var(--orca-foreground, #1f252c);
+  --muted: var(--orca-muted-foreground, #636973);
+  --line: var(--orca-border, #e3e6eb);
+  --soft: color-mix(in srgb, var(--ink) 4%, var(--base));
+  --hover: color-mix(in srgb, var(--ink) 8%, var(--base));
+  --speed: #087664;
+  --cost: #a35904;
+  --plot-line: color-mix(in srgb, var(--ink) 10%, var(--base));
+  --radius: 9px;
+  font: 13px/1.45 var(--orca-font-sans, system-ui, sans-serif);
+  color: var(--ink);
+  background: var(--base);
+  font-variant-numeric: tabular-nums;
+}
+:root.dark {
+  color-scheme: dark;
+  --base: var(--orca-background, #1d1d1d);
+  --ink: var(--orca-foreground, #ededed);
+  --muted: var(--orca-muted-foreground, #a4a4a4);
+  --line: var(--orca-border, #353535);
+  --speed: #62d9ba;
+  --cost: #edb364;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; padding: 12px clamp(10px, 3.5vw, 20px) 18px }
+h1, h2, p, figure { margin: 0 }
+h1 { font-size: 16px; font-weight: 630; letter-spacing: -.025em; margin-right: auto }
+h2, caption { font-size: 13px; font-weight: 590 }
+button, select {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 8px;
+  color: inherit;
+  background: var(--soft);
+  font: inherit;
+  cursor: pointer;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+button { background: transparent; border: 0; font-weight: 500 }
+button:hover, select:hover { background: var(--hover) }
+:focus-visible { outline: 2px solid var(--speed); outline-offset: 2px }
+svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8 }
+header, .meta, .controls, figcaption, #status, #baseline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+header { margin-bottom: 10px }
+#status, .meta, small, figcaption span, details, th { font-size: 12px; color: var(--muted); font-weight: 400 }
+#status { gap: 6px }
+#status::before, figcaption h2::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  background: currentColor;
+}
+#status[data-state="running"]::before, #status[data-state="succeeded"]::before { background: var(--speed) }
+#status[data-state="running"]::before { box-shadow: 0 0 0 3px color-mix(in srgb, var(--speed) 16%, transparent) }
+#status[data-state="failed"]::before, #status[data-state="interrupted"]::before { background: var(--cost) }
+#refresh { display: grid; place-items: center; padding: 6px; margin-right: -5px }
+#refresh svg { width: 17px }
+@media (prefers-reduced-motion: no-preference) {
+  #refresh:active svg { transform: rotate(90deg); transition: transform .15s }
+}
+#empty { padding: clamp(42px, 15vh, 115px) 6px 0; margin: 0 auto; max-width: 295px; text-align: center }
+#empty svg { width: 48px; color: var(--muted); margin: 0 auto 10px }
+.needle { stroke: var(--speed); stroke-width: 2.6px }
+#empty h2 { font-size: 15px }
+#empty-description, #waiting { margin-top: 5px; color: var(--muted); text-wrap: balance }
+#session { display: block; width: 100%; padding: 7px 8px; font-weight: 510 }
+#models { margin: 12px 1px 13px; font-size: 12px }
+.meta h2 { font-size: inherit; font-weight: 500 }
+#usage { padding: 0; margin: 0; list-style: none; max-height: 134px; overflow: auto }
+#usage li { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-top: 4px }
+#usage li > span:first-child, #selected-model { overflow-wrap: anywhere; font-weight: 520 }
+#usage li > span:last-child { text-align: right; white-space: nowrap; color: var(--muted) }
+#usage small { display: block; margin: 0; font-size: 11px }
+#selected-model { margin-top: 3px }
+.summary, #charts { border: 1px solid var(--line); border-radius: var(--radius) }
+.summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.summary > div { padding: 11px clamp(9px, 3.2vw, 18px); overflow-wrap: anywhere }
+.summary > div:nth-child(even) { border-left: 1px solid var(--line) }
+.summary > div:nth-child(n+3) { border-top: 1px solid var(--line) }
+.summary h2 { font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 3px }
+strong { font-size: clamp(18px, 5.6vw, 25px); font-weight: 610; letter-spacing: -.035em; line-height: 1.3 }
+small { margin-left: 4px; white-space: nowrap }
+strong[data-empty] { color: var(--muted) }
+strong[data-empty] + small { display: none }
+#rate:not([data-empty]) { color: var(--speed) }
+#cost:not([data-empty]) { color: var(--cost) }
+.controls { font-size: 12px; margin: 18px 0 10px }
+.controls div { display: flex; border-radius: 7px; background: var(--soft); padding: 3px }
+.controls button { color: var(--muted); padding: 4px clamp(6px, 2.6vw, 15px); border-radius: 5px }
+.controls [aria-pressed="true"] {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 12%, var(--base));
+}
+.light .controls [aria-pressed="true"] { background: var(--base); box-shadow: 0 1px 4px #0002 }
+#limit { padding: 5px 4px; background: var(--base) }
+#waiting { padding: 28px 12px; text-align: center; border: 1px dashed var(--line); border-radius: var(--radius) }
+figure { padding: 11px 12px }
+figure + figure { border-top: 1px solid var(--line) }
+figcaption { margin-bottom: 6px }
+figcaption h2::before { margin-right: 7px; background: var(--speed); vertical-align: 2px }
+figure + figure h2::before { background: var(--cost) }
+#baseline { gap: 5px }
+#baseline::before { content: ''; width: 15px; border-top: 1px dashed var(--speed) }
+.plot { position: relative; height: clamp(112px, 15vh, 175px) }
+.plot p { margin: 0; padding: 38px 0; text-align: center; color: var(--muted) }
+table { margin-top: 17px; border-collapse: collapse; width: 100%; font-size: 12px; text-align: right }
+caption { text-align: left; padding-bottom: 4px }
+th, td { padding: 6px 0; border-bottom: 1px solid var(--line) }
+th { text-align: right }
+td:first-child, th:first-child { text-align: left }
+td:first-child { color: var(--muted) }
+tbody tr:hover { background: var(--soft) }
+.has-models td { border-bottom: none; padding-bottom: 1px }
+.model-row td { padding-top: 0; font-size: 11px; overflow-wrap: anywhere; max-width: 0 }
+#more { width: 100%; font-size: 12px; margin-top: 4px; color: var(--muted) }
+details { padding: 12px 0 0 }
+summary { cursor: pointer }
+summary:hover { color: var(--ink) }
+details p { margin-top: 7px }
+@media (max-width: 330px) {
+  body { padding: 9px }
+  .summary > div { padding: 9px 7px }
+  small, .controls, .summary h2, th, td, figcaption span { font-size: 11px }
+  .controls button { padding: 4px 6px }
+  figure { padding: 9px 7px }
+  .controls { gap: 3px }
+}
+@media (min-width: 640px) {
+  .summary { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+  .summary > div:nth-child(n+3) { border-top: 0 }
+  .summary > div:nth-child(3) { border-left: 1px solid var(--line) }
+  .summary > div { padding: 13px 11px }
+  strong { font-size: clamp(21px, 3.2vw, 26px) }
+  table, th { font-size: 13px }
+}

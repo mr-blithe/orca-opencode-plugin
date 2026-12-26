@@ -1,0 +1,35 @@
+{
+  "manifestVersion": 2,
+  "id": "opencode-metrics",
+  "name": "OpenCode Metrics",
+  "version": "0.3.1",
+  "description": "Track OpenCode generation speed, model usage, tokens and cost per response or model call in the Orca sidebar.",
+  "repository": "https://github.com/mr-blithe/orca-opencode-plugin",
+  "license": "MIT",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "OpenCode Metrics in the Orca sidebar with sample models, speed and cost charts."
+  },
+  "engines": {
+    "orca": ">=1.4.323"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.mjs",
+  "contributes": {
+    "panels": [
+      {
+        "id": "opencode-metrics",
+        "title": "OpenCode",
+        "icon": "gauge",
+        "entry": "src/panel.html",
+        "ui": "html"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OpenCode Metrics</title>
+    <link rel="stylesheet" href="./panel.css">
+  </head>
+  <body>
+    <header>
+      <h1>OpenCode</h1>
+      <span id="status" role="status" hidden></span>
+      <button id="refresh" type="button" title="Refresh" aria-label="Refresh">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-1 5M20 4v7h-7"/></svg>
+      </button>
+    </header>
+    <section id="empty" role="status">
+      <svg viewBox="0 0 56 36" aria-hidden="true"><path d="M4 29a24 24 0 0 1 48 0M28 6v4m-16 2 3 3m29-3-3 3M5 29h5m36 0h5"/><path class="needle" d="m28 29 9-12"/><circle class="needle" cx="28" cy="29" r="2.5"/></svg>
+      <h2 id="empty-title">Loading metrics…</h2>
+      <p id="empty-description"></p>
+    </section>
+    <main hidden>
+      <select aria-label="Session" id="session"></select>
+      <section id="models" aria-labelledby="model-heading">
+        <div class="meta">
+          <h2 id="model-heading">Models used</h2>
+          <span id="count"></span>
+        </div>
+        <ul id="usage"></ul>
+        <p id="selected-model" hidden></p>
+      </section>
+      <section class="summary" aria-label="Session metrics">
+        <div title="Output and reasoning tokens per second. The current response uses finished model calls.">
+          <h2 id="speed-label">Last speed</h2>
+          <strong id="rate"></strong><small>tok/s</small>
+        </div>
+        <div id="average-card">
+          <h2 id="average-label">Average speed</h2>
+          <strong id="average"></strong><small>tok/s</small>
+        </div>
+        <div title="Total cost recorded by OpenCode, including subagents.">
+          <h2>Session cost</h2>
+          <strong id="cost"></strong>
+        </div>
+        <div title="Output and reasoning tokens from successful responses and finished calls in the active response.">
+          <h2>Generated tokens</h2>
+          <strong id="tokens"></strong>
+        </div>
+      </section>
+      <div class="controls">
+        <div role="group" aria-label="Group by">
+          <button type="button" id="responses" aria-pressed="true">Responses</button>
+          <button type="button" id="steps" aria-pressed="false">Model calls</button>
+        </div>
+        <select id="limit" aria-label="History range">
+          <option value="10">Last 10</option>
+          <option value="30" selected>Last 30</option>
+          <option value="60">Last 60</option>
+        </select>
+      </div>
+      <p id="waiting" hidden></p>
+      <section id="charts" aria-label="Session trends">
+        <figure>
+          <figcaption><h2>Speed <small>tok/s</small></h2><span id="baseline"></span></figcaption>
+          <div class="plot">
+            <canvas id="speed-chart" role="img" aria-label="Generation speed over time. Values in the history table."></canvas>
+            <p hidden>Timing unavailable</p>
+          </div>
+        </figure>
+        <figure>
+          <figcaption><h2>Cost <small>USD</small></h2><span id="range-cost"></span></figcaption>
+          <div class="plot">
+            <canvas id="cost-chart" role="img" aria-label="Individual costs over time. Values in the history table."></canvas>
+            <p hidden>Cost unavailable</p>
+          </div>
+        </figure>
+      </section>
+      <section id="history">
+        <table>
+          <caption id="history-title"></caption>
+          <thead><tr><th>Time</th><th>tok/s</th><th>Tokens</th><th>Cost</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button type="button" id="more" hidden></button>
+      </section>
+      <details>
+        <summary>How metrics are calculated</summary>
+        <p id="measurement"></p>
+        <p>Models use OpenCode’s provider and model IDs. A # suffix identifies the variant. Calls include recorded attempts in progress and subagents. A provider may use an alias.</p>
+        <p>Speeds count output and reasoning tokens, excluding tool execution. Current speed uses finished calls in the active response.</p>
+        <p>Session cost includes subagents. Charts and history show direct costs only. Model calls can belong to unfinished or interrupted responses.</p>
+      </details>
+    </main>
+    <script src="./vendor/chart.umd.min.js"></script>
+    <script type="module" src="./panel.mjs"></script>
+  </body>
+</html>

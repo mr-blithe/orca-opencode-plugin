@@ -1,0 +1,3 @@
+* -text
+src/vendor/*.js linguist-vendored
+src/vendor/*.map linguist-vendored
